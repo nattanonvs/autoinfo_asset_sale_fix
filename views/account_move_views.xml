@@ -1,0 +1,73 @@
+<odoo>
+    <record id="view_account_move_form_autoinfo_readonly" model="ir.ui.view">
+        <field name="name">account.move.form.autoinfo.readonly</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="create">false</attribute>
+                <attribute name="edit">false</attribute>
+                <attribute name="delete">false</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_move_tree_autoinfo_readonly" model="ir.ui.view">
+        <field name="name">account.move.tree.autoinfo.readonly</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="create">false</attribute>
+                <attribute name="edit">false</attribute>
+                <attribute name="delete">false</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_account_move_readonly_autoinfo" model="ir.actions.act_window">
+        <field name="name">Linked Documents</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="action_account_move_readonly_autoinfo_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_account_move_tree_autoinfo_readonly"/>
+        <field name="act_window_id" ref="action_account_move_readonly_autoinfo"/>
+    </record>
+
+    <record id="action_account_move_readonly_autoinfo_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_account_move_form_autoinfo_readonly"/>
+        <field name="act_window_id" ref="action_account_move_readonly_autoinfo"/>
+    </record>
+
+    <record id="view_move_form_autoinfo_asset_links" model="ir.ui.view">
+        <field name="name">account.move.form.autoinfo.asset.links</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@id='other_tab']//group[@id='other_tab_group']//group[@name='accounting_info_group']" position="inside">
+                <group string="Linked Assets" attrs="{'invisible': [('linked_asset_ids', '=', [])]}">
+                    <field
+                        name="linked_asset_ids"
+                        widget="many2many_tags"
+                        options="{'no_create': True}"
+                        context="{'autoinfo_show_asset_code_name': 1}"
+                    />
+                    <button
+                        name="action_open_linked_assets_popup"
+                        type="object"
+                        string="Open Linked Assets"
+                        class="btn-secondary"
+                        groups="account.group_account_user,base.group_system"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

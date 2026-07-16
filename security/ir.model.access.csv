@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_asset_disposal_wizard_user,access.asset.disposal.wizard.user,model_asset_disposal_wizard,base.group_user,1,1,1,0
+access_book_value_report_user,access.book.value.report.user,dtr_fixed_assets_report.model_book_value_report,base.group_user,1,1,1,0
+access_asset_depreciation_report_user,access.asset.depreciation.report.user,dtr_fixed_assets_report.model_asset_depreciation_report,base.group_user,1,1,1,0
+access_asset_card_report_user,access.asset.card.report.user,dtr_fixed_assets_report.model_asset_card_report,base.group_user,1,1,1,0

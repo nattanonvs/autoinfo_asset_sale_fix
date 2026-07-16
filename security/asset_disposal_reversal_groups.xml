@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_asset_disposal_reversal" model="res.groups">
+        <field name="name">Asset Disposal Reversal</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+    </record>
+</odoo>

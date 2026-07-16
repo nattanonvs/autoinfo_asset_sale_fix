@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_asset_form_autoinfo_readonly" model="ir.ui.view">
+        <field name="name">account.asset.asset.form.autoinfo.readonly</field>
+        <field name="model">account.asset.asset</field>
+        <field name="inherit_id" ref="om_account_asset.view_account_asset_asset_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="create">false</attribute>
+                <attribute name="edit">false</attribute>
+                <attribute name="delete">false</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_asset_tree_autoinfo_readonly" model="ir.ui.view">
+        <field name="name">account.asset.asset.tree.autoinfo.readonly</field>
+        <field name="model">account.asset.asset</field>
+        <field name="inherit_id" ref="om_account_asset.view_account_asset_asset_purchase_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="create">false</attribute>
+                <attribute name="edit">false</attribute>
+                <attribute name="delete">false</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_asset_form_disposal_fix" model="ir.ui.view">
+        <field name="name">account.asset.asset.form.disposal.fix</field>
+        <field name="model">account.asset.asset</field>
+        <field name="inherit_id" ref="om_account_asset.view_account_asset_asset_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='set_to_close']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_open_asset_disposal_wizard"
+                    type="object"
+                    string="Dispose Asset"
+                    class="oe_highlight"
+                    attrs="{'invisible': ['|', ('state', '!=', 'open'), ('is_disposed', '=', True)]}"
+                />
+                <button
+                    name="action_cancel_asset_disposal"
+                    type="object"
+                    string="Cancel Disposal"
+                    class="btn-secondary"
+                    groups="autoinfo_asset_sale_fix.group_asset_disposal_reversal"
+                    attrs="{'invisible': ['|', ('is_disposed', '=', False), ('disposal_move_id', '=', False)]}"
+                />
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Disposal Info">
+                    <group>
+                        <field name="is_disposed" readonly="1"/>
+                        <field name="disposal_date" string="Disposal Date" readonly="1"/>
+                        <field name="disposal_move_id" string="Disposal Journal Entry" readonly="1"/>
+                        <field name="disposal_note" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='invoice_id']" position="after">
+                <field
+                    name="additional_bill_ids"
+                    string="Additional Bills"
+                    widget="many2many_tags"
+                    options="{'no_create': True}"
+                />
+                <button
+                    name="action_open_additional_bills"
+                    type="object"
+                    string="Open Additional Bills"
+                    class="btn-secondary"
+                    groups="account.group_account_user,base.group_system"
+                    attrs="{'invisible': [('additional_bill_ids', '=', False)]}"
+                />
+                <field
+                    name="supporting_move_ids"
+                    string="Supporting Documents"
+                    widget="many2many_tags"
+                    options="{'no_create': True}"
+                />
+                <button
+                    name="action_open_supporting_documents"
+                    type="object"
+                    string="Open Supporting Documents"
+                    class="btn-secondary"
+                    groups="account.group_account_user,base.group_system"
+                    attrs="{'invisible': [('supporting_move_ids', '=', False)]}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
