@@ -15,7 +15,7 @@
 1. เตรียม Odoo 15 ให้พร้อม
 2. ตรวจว่า dependency ติดตั้งครบ
 3. สำรองฐานข้อมูลก่อนทุกครั้ง
-4. วางโฟลเดอร์ `autoinfo_asset_sale_fix` ใน addons path
+4. วางโฟลเดอร์ `autoinfo_asset_sale_fix` ใน path นี้ `/var/odoo/custom15_autoinfo`
 
 ### 1.2 ขั้นตอนติดตั้ง
 

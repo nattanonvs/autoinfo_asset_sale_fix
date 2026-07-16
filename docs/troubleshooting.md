@@ -7,7 +7,7 @@
 ให้เช็กตามนี้
 
 1. เช็กว่า dependency ติดตั้งครบ
-2. เช็กว่า addons path ถูก
+2. เช็กว่า path โมดูลอยู่ที่ `/var/odoo/custom15_autoinfo` ถูกต้อง
 3. เช็กว่า XML โหลดได้
 4. เช็ก log ของ Odoo
 5. เช็กว่าชื่อโฟลเดอร์คือ `autoinfo_asset_sale_fix`

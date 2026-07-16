@@ -41,7 +41,7 @@
 
 ## ติดตั้งแบบสั้น
 
-1. วางโฟลเดอร์ `autoinfo_asset_sale_fix` ใน addons path
+1. วางโฟลเดอร์ `autoinfo_asset_sale_fix` ใน path นี้ `/var/odoo/custom15_autoinfo`
 2. รีสตาร์ท Odoo service
 3. เข้า Apps แล้วกด Update Apps List
 4. ติดตั้งโมดูล `autoinfo_asset_sale_fix`
