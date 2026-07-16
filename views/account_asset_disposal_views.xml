@@ -4,6 +4,7 @@
         <field name="name">account.asset.asset.form.autoinfo.readonly</field>
         <field name="model">account.asset.asset</field>
         <field name="inherit_id" ref="om_account_asset.view_account_asset_asset_form"/>
+        <field name="mode">primary</field>
         <field name="arch" type="xml">
             <xpath expr="//form" position="attributes">
                 <attribute name="create">false</attribute>
@@ -17,6 +18,7 @@
         <field name="name">account.asset.asset.tree.autoinfo.readonly</field>
         <field name="model">account.asset.asset</field>
         <field name="inherit_id" ref="om_account_asset.view_account_asset_asset_purchase_tree"/>
+        <field name="mode">primary</field>
         <field name="arch" type="xml">
             <xpath expr="//tree" position="attributes">
                 <attribute name="create">false</attribute>

@@ -1,6 +1,6 @@
 {
     "name": "AUTO-INFO : Asset Sale/Disposal Fix",
-    "version": "15.0.1.0.14",
+    "version": "15.0.1.0.15",
     "category": "DTR - ERP Accounting",
     "summary": "Allow asset disposal workflow after draft depreciation planning",
     "author": "Dataroot Asia Co., Ltd. AND The Auto-Info Co., Ltd.",
